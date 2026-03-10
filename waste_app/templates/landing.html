@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Smart Waste Management{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="container">
+        <h1>Smart Waste Management System</h1>
+        <p class="hero-subtitle">Efficient waste collection for a cleaner city</p>
+        <div class="hero-actions">
+            <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">Get Started</a>
+            <a href="{% url 'login' %}" class="btn btn-secondary btn-lg">Login</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="features">
+        <div class="feature-card">
+            <h3>📍 Easy Reporting</h3>
+            <p>Report waste using simple location details - Area, Street, and Landmark</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 Track Status</h3>
+            <p>Monitor your waste collection requests in real-time</p>
+        </div>
+        <div class="feature-card">
+            <h3>♻️ Categorize Waste</h3>
+            <p>Classify waste as Dry, Wet, or Hazardous for proper handling</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <h2>Waste Collection Requests</h2>
+        <form method="get" class="filter-form">
+            <input type="text" name="area" placeholder="Filter by Area" value="{{ area_filter }}">
+            <button type="submit" class="btn btn-secondary">Filter</button>
+            {% if area_filter %}
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Citizen</th>
+                    <th>Area</th>
+                    <th>Street</th>
+                    <th>Landmark</th>
+                    <th>Waste Type</th>
+                    <th>Status</th>
+                    <th>Assigned To</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req.id }}</td>
+                    <td>{{ req.created_at|date:"M d, Y" }}</td>
+                    <td>{{ req.citizen.username }}</td>
+                    <td>{{ req.area }}</td>
+                    <td>{{ req.street }}</td>
+                    <td>{{ req.landmark }}</td>
+                    <td><span class="badge badge-{{ req.waste_type }}">{{ req.get_waste_type_display }}</span></td>
+                    <td><span class="status status-{{ req.status }}">{{ req.get_status_display }}</span></td>
+                    <td>{{ req.assigned_to.username|default:"Unassigned" }}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <form method="post" action="{% url 'assign_collector' req.id %}" class="inline-form">
+                                {% csrf_token %}
+                                <select name="collector_id" class="small-select">
+                                    <option value="">Assign Collector</option>
+                                    {% for collector in collectors %}
+                                        <option value="{{ collector.id }}" {% if req.assigned_to == collector %}selected{% endif %}>
+                                            {{ collector.username }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="btn btn-sm">Assign</button>
+                            </form>
+                            <form method="post" action="{% url 'update_status' req.id %}" class="inline-form">
+                                {% csrf_token %}
+                                <select name="status" class="small-select">
+                                    <option value="pending" {% if req.status == 'pending' %}selected{% endif %}>Pending</option>
+                                    <option value="assigned" {% if req.status == 'assigned' %}selected{% endif %}>Assigned</option>
+                                    <option value="in_progress" {% if req.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="resolved" {% if req.status == 'resolved' %}selected{% endif %}>Resolved</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm">Update</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="10" class="text-center">No waste requests found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

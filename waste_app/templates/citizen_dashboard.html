@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Citizen Dashboard{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="dashboard-header">
+        <h2>My Waste Reports</h2>
+        <a href="{% url 'report_waste' %}" class="btn btn-primary">+ New Report</a>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Area</th>
+                    <th>Street</th>
+                    <th>Landmark</th>
+                    <th>Waste Type</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for req in requests %}
+                <tr>
+                    <td>{{ req.created_at|date:"M d, Y" }}</td>
+                    <td>{{ req.area }}</td>
+                    <td>{{ req.street }}</td>
+                    <td>{{ req.landmark }}</td>
+                    <td><span class="badge badge-{{ req.waste_type }}">{{ req.get_waste_type_display }}</span></td>
+                    <td><span class="status status-{{ req.status }}">{{ req.get_status_display }}</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No reports yet. Click "New Report" to get started.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

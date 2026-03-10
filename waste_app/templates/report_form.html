@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Report Waste{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <h2>Report Waste</h2>
+        <form method="post" class="form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="area">Area/Ward *</label>
+                <input type="text" id="area" name="area" placeholder="e.g., Ward 12, Downtown" required>
+            </div>
+            <div class="form-group">
+                <label for="street">Street Name *</label>
+                <input type="text" id="street" name="street" placeholder="e.g., Main Street" required>
+            </div>
+            <div class="form-group">
+                <label for="landmark">Landmark *</label>
+                <input type="text" id="landmark" name="landmark" placeholder="e.g., Near City Hospital" required>
+            </div>
+            <div class="form-group">
+                <label for="waste_type">Waste Category *</label>
+                <select id="waste_type" name="waste_type" required>
+                    <option value="">Select waste type</option>
+                    <option value="dry">Dry Waste (Paper, Plastic, Metal)</option>
+                    <option value="wet">Wet Waste (Food, Organic)</option>
+                    <option value="hazardous">Hazardous Waste (Chemicals, Electronics)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="description">Description *</label>
+                <textarea id="description" name="description" rows="4" placeholder="Describe the waste issue..." required></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit Report</button>
+                <a href="{% url 'citizen_dashboard' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
