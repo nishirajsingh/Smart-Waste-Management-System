@@ -7,7 +7,9 @@ SECRET_KEY = 'django-insecure-dev-key-change-in-production'
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+
+
+ALLOWED_HOSTS = ['*','https://smart-waste-management-nishiraj.vercel.app/']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
